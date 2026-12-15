@@ -11,4 +11,3 @@ environment:
     backend:
       environment:
         VOTE_ORIGIN: http://localhost:5173
-        PLATFORM_CONFIG_POLL_SECONDS: '2'

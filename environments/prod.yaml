@@ -11,4 +11,3 @@ environment:
     backend:
       environment:
         VOTE_ORIGIN: https://vote.iizhukov.ru
-        PLATFORM_CONFIG_POLL_SECONDS: '2'
