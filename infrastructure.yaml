@@ -1,0 +1,28 @@
+apiVersion: platform.iizhukov.dev/v1alpha1
+kind: Infrastructure
+infrastructure:
+  modes:
+    local:
+      resourceProvider: docker
+      observabilityEnabled: false
+      ports:
+        postgres: 27432
+    platform:
+      resourceProvider: platform
+      observabilityEnabled: true
+  resources:
+    postgres:
+      kind: postgresql-cluster
+      version: '17'
+      availability: single
+      databases:
+        vote:
+          name: vote
+      backups: none
+  observability:
+    provider: platform
+    signals:
+    - logs
+    - metrics
+    - traces
+    credentials: workload

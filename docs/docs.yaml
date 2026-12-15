@@ -1,0 +1,7 @@
+docs:
+  overview:
+    name: Vote
+    path: index.md
+  voting:
+    name: Голосование и эксплуатация
+    path: voting.md

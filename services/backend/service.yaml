@@ -1,0 +1,41 @@
+apiVersion: platform.iizhukov.dev/v1alpha1
+kind: Service
+service:
+  name: backend
+  version: 0.1.0
+  description: Vote API
+  active: true
+  python:
+    major: 3
+    minor: 12
+  main:
+    enabled: true
+  clients: []
+  server:
+    http:
+      enabled: true
+      port: 8000
+      schema: schemas/backend/api.yaml
+  resources:
+    postgres:
+      resource: postgres
+      database: vote
+      access: read-write
+      migrations:
+        directory: migrations
+    observability:
+      logs: true
+      metrics: true
+      traces: true
+      logging:
+        local:
+          enabled: true
+          path: logs/backend.log
+          level: INFO
+        platform:
+          level: INFO
+  config:
+    schema: schemas/backend/config.yaml
+  scheduler:
+    enabled: false
+    storage: memory

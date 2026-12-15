@@ -1,0 +1,14 @@
+apiVersion: platform.iizhukov.dev/v1alpha1
+kind: Environment
+environment:
+  name: prod
+  runtime: platform
+  resourceProvider: platform
+  environment:
+    TZ: UTC
+    PYTHONUNBUFFERED: '1'
+  services:
+    backend:
+      environment:
+        VOTE_ORIGIN: https://vote.iizhukov.ru
+        PLATFORM_CONFIG_POLL_SECONDS: '2'

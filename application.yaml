@@ -1,0 +1,18 @@
+apiVersion: platform.iizhukov.dev/v1alpha1
+kind: Application
+application:
+  name: vote
+  description: Опросы с QR и живыми результатами
+  source:
+    repository: https://github.com/IIZhukovProjects/vote.git
+    branch: main
+  apps:
+  - apps/frontend/app.yaml
+  services:
+  - services/backend/service.yaml
+  infrastructure: infrastructure.yaml
+  deployment: deploy.yaml
+  ingress: ingress.yaml
+  environments:
+    local: environments/local.yaml
+    prod: environments/prod.yaml

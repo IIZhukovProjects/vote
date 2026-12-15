@@ -1,0 +1,14 @@
+apiVersion: platform.iizhukov.dev/v1alpha1
+kind: Environment
+environment:
+  name: local
+  runtime: local
+  resourceProvider: docker
+  environment:
+    TZ: UTC
+    PYTHONUNBUFFERED: '1'
+  services:
+    backend:
+      environment:
+        VOTE_ORIGIN: http://localhost:5173
+        PLATFORM_CONFIG_POLL_SECONDS: '2'

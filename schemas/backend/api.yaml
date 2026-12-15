@@ -1,0 +1,114 @@
+openapi: 3.1.0
+info:
+  title: Vote API
+  version: 1.0.0
+paths:
+  /api/session:
+    get:
+      tags:
+      - polls
+      operationId: getSession
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+  /api/polls:
+    post:
+      tags:
+      - polls
+      operationId: createPoll
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePoll'
+  /api/polls/{identifier}:
+    get:
+      tags:
+      - polls
+      operationId: getPoll
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{10}$
+  /api/polls/{identifier}/votes:
+    post:
+      tags:
+      - polls
+      operationId: castVote
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+      parameters:
+      - name: identifier
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{10}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CastVote'
+components:
+  schemas:
+    CreatePoll:
+      type: object
+      additionalProperties: false
+      required:
+      - question
+      - options
+      properties:
+        question:
+          type: string
+          minLength: 1
+          maxLength: 180
+        options:
+          type: array
+          minItems: 2
+          maxItems: 8
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+    CastVote:
+      type: object
+      additionalProperties: false
+      required:
+      - option_id
+      properties:
+        option_id:
+          type: integer
+          minimum: 0
+          maximum: 7

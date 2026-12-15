@@ -1,0 +1,12 @@
+apiVersion: platform.iizhukov.dev/v1alpha1
+kind: Config
+config:
+  classes:
+    VoteConfig:
+      key: vote
+      fields:
+        results_refresh_ms:
+          type: int
+          default: 100
+          minimum: 100
+          maximum: 60000

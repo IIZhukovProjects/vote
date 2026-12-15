@@ -1,0 +1,4 @@
+codegen:
+  distribution: platform-codegen
+  version: 0.2.0.dev14
+  contentSha256: 2cfaebb330da54da4311b7c98dd6c36ddbe80fc9a95818409387041cbd6391f1
