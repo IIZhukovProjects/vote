@@ -83,5 +83,12 @@ async def start(runtime):
 
 def create_app():
     app=generated_app(http=[API()],settings_class=Settings,startup=start)
+    @app.middleware('http')
+    async def request_log(request, call_next):
+        result = await call_next(request)
+        route = getattr(request.scope.get('route'), 'path', '<unmatched>')
+        if route.startswith('/api/'):
+            request.app.state.runtime.logger.info('%s %s status=%s', request.method, route, result.status_code)
+        return result
     app.add_middleware(BodyLimit)
     return app
